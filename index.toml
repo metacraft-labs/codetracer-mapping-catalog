@@ -1,0 +1,72 @@
+# Top-level catalog index — machine-readable list of every cataloged
+# entry.  Loaded by `ct-mapping-tools catalog list` and by the replay-
+# server's opt-in auto-load hook.
+#
+# Provenance values:
+#   * `from-sourcemap` — produced via `ct-mapping-tools from-sourcemap`
+#     over the upstream `<lib>.min.js.map`.
+#   * `infer`          — produced via `ct-mapping-tools infer` over a
+#     (minified, original) source pair.
+#   * `infer-llm`      — produced via `ct-mapping-tools infer-llm`.
+#   * `hand-curated`   — written by hand (typically small fixtures used
+#     by the catalog framework's own tests).
+#
+# Schema is intentionally flat: one `[[entry]]` per cataloged file.
+# The `toml_path` field is relative to the catalog root so the catalog
+# can be relocated without rewriting the index.
+
+[[entry]]
+library = "tinylib"
+version = "1.0.0"
+file = "tinylib.min.js"
+sha256 = "f8fe147e9644f8cd3ef7cb4e4971ee212fab57950cbe664101d42c3b48b7f9de"
+toml_path = "catalog/tinylib/1.0.0/tinylib.min.js.toml"
+provenance = "hand-curated"
+
+[[entry]]
+library = "lodash"
+version = "4.17.21"
+file = "lodash.min.js"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+toml_path = "catalog/lodash/4.17.21/lodash.min.js.toml"
+provenance = "from-sourcemap"
+
+[[entry]]
+library = "jquery"
+version = "3.7.0"
+file = "jquery.min.js"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+toml_path = "catalog/jquery/3.7.0/jquery.min.js.toml"
+provenance = "from-sourcemap"
+
+[[entry]]
+library = "react"
+version = "18.3.1"
+file = "react.production.min.js"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+toml_path = "catalog/react/18.3.1/react.production.min.js.toml"
+provenance = "from-sourcemap"
+
+[[entry]]
+library = "vue"
+version = "3.4.21"
+file = "vue.global.prod.js"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+toml_path = "catalog/vue/3.4.21/vue.global.prod.js.toml"
+provenance = "infer"
+
+[[entry]]
+library = "axios"
+version = "1.6.7"
+file = "axios.min.js"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+toml_path = "catalog/axios/1.6.7/axios.min.js.toml"
+provenance = "from-sourcemap"
+
+[[entry]]
+library = "moment"
+version = "2.30.1"
+file = "moment.min.js"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+toml_path = "catalog/moment/2.30.1/moment.min.js.toml"
+provenance = "from-sourcemap"
